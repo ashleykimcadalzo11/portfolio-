@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+:root{
+    --black:#0a0a0a;
+    --panel:#121512;
+    --border:#1f261f;
+    --green:#39d353;
+    --green-soft:rgba(57,211,83,.12);
+    --white:#f2f2f0;
+    --gray:#9aa09a;
+    --font-head:'Poppins','Segoe UI',Arial,sans-serif;
+    --font-body:'Segoe UI',Arial,sans-serif;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--black);
+    color:var(--white);
+    font-family:var(--font-body);
+    line-height:1.7;
+}
+
+::selection{
+    background:var(--green);
+    color:var(--black);
+}
+
+/* ---------- header ---------- */
+header{
+    background:rgba(10,10,10,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+    padding:18px 50px;
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+header h2{
+    color:var(--white);
+    font-family:var(--font-head);
+    font-size:19px;
+}
+
+header h2 span{
+    color:var(--green);
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+}
+
+nav a{
+    color:var(--white);
+    text-decoration:none;
+    margin-left:30px;
+    font-size:14px;
+    font-weight:600;
+    transition:.25s;
+    padding-bottom:4px;
+    border-bottom:2px solid transparent;
+}
+
+nav a:hover{
+    color:var(--green);
+    border-bottom:2px solid var(--green);
+}
+
+/* ---------- sections ---------- */
+section{
+    padding:120px 60px;
+    max-width:1050px;
+    margin:auto;
+}
+
+h2.section-title{
+    font-family:var(--font-head);
+    color:var(--white);
+    font-weight:bold;
+    font-size:30px;
+    margin-bottom:6px;
+    text-align:center;
+}
+
+h2.section-title span{
+    color:var(--green);
+}
+
+.section-line{
+    width:60px;
+    height:3px;
+    background:var(--green);
+    margin:14px auto 46px;
+    border-radius:2px;
+}
+
+/* ---------- home / hero ---------- */
+.home{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    flex-wrap:wrap;
+    padding-top:110px;
+}
+
+.home-text{
+    flex:1 1 480px;
+}
+
+.home-text .greet{
+    color:var(--green);
+    font-weight:bold;
+    font-size:17px;
+    margin-bottom:10px;
+    font-family:var(--font-head);
+}
+
+.home-text h1{
+    font-family:var(--font-head);
+    font-size:44px;
+    font-weight:bold;
+    color:var(--white);
+    line-height:1.25;
+    margin-bottom:10px;
+}
+
+.home-text h3{
+    color:var(--green);
+    font-weight:600;
+    font-size:19px;
+    margin-bottom:20px;
+    font-family:var(--font-head);
+}
+
+.home-text p{
+    color:var(--gray);
+    max-width:480px;
+    margin-bottom:30px;
+}
+
+.btn-row{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:13px 26px;
+    border-radius:6px;
+    font-weight:bold;
+    font-size:14px;
+    text-decoration:none;
+    transition:.25s;
+    font-family:var(--font-head);
+    display:inline-block;
+}
+
+.btn-solid{
+    background:var(--green);
+    color:var(--black);
+    border:1px solid var(--green);
+}
+
+.btn-solid:hover{
+    background:transparent;
+    color:var(--green);
+}
+
+.btn-outline{
+    background:transparent;
+    color:var(--white);
+    border:1px solid var(--border);
+}
+
+.btn-outline:hover{
+    border-color:var(--green);
+    color:var(--green);
+}
+
+.home-photo{
+    flex:0 0 auto;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:var(--panel);
+    border:3px solid var(--green);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-head);
+    font-size:60px;
+    font-weight:bold;
+    color:var(--green);
+    box-shadow:0 0 60px var(--green-soft);
+}
+
+/* ---------- about ---------- */
+.about p{
+    color:var(--gray);
+    max-width:760px;
+    margin:0 auto 18px;
+    text-align:center;
+}
+
+.about strong{
+    color:var(--green);
+    font-weight:bold;
+}
+
+/* ---------- skills ---------- */
+.skills-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:22px;
+}
+
+.skill-group{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:26px;
+    transition:.25s;
+}
+
+.skill-group:hover{
+    border-color:var(--green);
+    transform:translateY(-4px);
+}
+
+.skill-group h4{
+    color:var(--green);
+    font-family:var(--font-head);
+    font-weight:bold;
+    font-size:15px;
+    margin-bottom:16px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+}
+
+.skill-group ul{
+    list-style:none;
+}
+
+.skill-group li{
+    color:var(--white);
+    font-size:14.5px;
+    padding:6px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.skill-group li:last-child{
+    border-bottom:none;
+}
+
+/* ---------- projects ---------- */
+.projects-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:26px;
+}
+
+.project{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.project:hover{
+    border-color:var(--green);
+    transform:translateY(-4px);
+}
+
+.project-thumb{
+    height:150px;
+    background:linear-gradient(135deg, var(--green-soft), transparent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-bottom:1px solid var(--border);
+    color:var(--green);
+    font-family:var(--font-head);
+    font-size:15px;
+    font-weight:bold;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+}
+
+.project-body{
+    padding:22px;
+}
+
+.project h3{
+    color:var(--white);
+    font-family:var(--font-head);
+    font-weight:bold;
+    font-size:17px;
+    margin-bottom:10px;
+}
+
+.project p{
+    color:var(--gray);
+    font-size:13.8px;
+    margin-bottom:16px;
+}
+
+.tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.tag{
+    background:var(--green-soft);
+    color:var(--green);
+    font-size:12px;
+    font-weight:bold;
+    padding:5px 12px;
+    border-radius:20px;
+}
+
+/* ---------- contact ---------- */
+.contact-buttons{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+}
+
+.contact-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--white);
+    text-decoration:none;
+    padding:14px 22px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.contact-btn:hover{
+    border-color:var(--green);
+    color:var(--green);
+}
+
+.contact-btn .dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--green);
+}
+
+/* ---------- footer ---------- */
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid var(--border);
+    color:var(--gray);
+    font-size:12.5px;
+}
+
+footer span{
+    color:var(--green);
+    font-weight:bold;
+}
+
+/* ---------- responsive ---------- */
+@media(max-width:768px){
+
+header{
+    padding:16px 24px;
+    flex-wrap:wrap;
+    justify-content:center;
+    row-gap:10px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+nav a{
+    margin-left:0;
+    margin:0 10px;
+    font-size:14px;
+}
+
+section{
+    padding:100px 24px;
+}
+
+.home{
+    padding-top:130px;
+    flex-direction:column-reverse;
+    text-align:center;
+}
+
+.home-text p{
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.btn-row{
+    justify-content:center;
+}
+
+.home-text h1{
+    font-size:32px;
+}
+
+.home-photo{
+    width:170px;
+    height:170px;
+    font-size:44px;
+}
+}
+
+@media(max-width:480px){
+
+header{
+    padding:14px 18px;
+}
+
+header h2{
+    font-size:16px;
+}
+
+nav a{
+    font-size:13px;
+    margin:0 6px;
+}
+
+section{
+    padding:80px 18px;
+}
+
+h2.section-title{
+    font-size:24px;
+}
+
+.home-text h1{
+    font-size:26px;
+}
+
+.home-text h3{
+    font-size:16px;
+}
+
+.home-text p{
+    font-size:14px;
+}
+
+.home-photo{
+    width:140px;
+    height:140px;
+    font-size:36px;
+}
+
+.btn{
+    padding:12px 20px;
+    font-size:13px;
+}
+
+.contact-btn{
+    padding:12px 16px;
+    font-size:13px;
+    width:100%;
+    justify-content:flex-start;
+}
+
+.contact-buttons{
+    flex-direction:column;
+}
+
+.skill-group{
+    padding:20px;
+}
+
+.project-body{
+    padding:18px;
+}
+}
+
+@media(prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h2><span>My Portfolio</span></h2>
+
+    <nav id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<section class="home" id="home">
+    <div class="home-text">
+        <p class="greet">Good Day!</p>
+        <h1>I am Ashley Kim Cadalzo</h1>
+        <h3>BS Information Technology Student</h3>
+        <p>A Bachelor of Science in Information Technology student at Davao del Norte State College, passionate about web design and programming and always eager to expand my knowledge in the field.</p>
+        <div class="btn-row">
+            <a href="#projects" class="btn btn-solid">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title"><span>About Me</span></h2>
+    <div class="section-line"></div>
+    <p>Hello! I'm <strong>Ashley Kim Cadalzo</strong>, a BSIT student at Davao del Norte State College. I enjoy learning about web technologies and building software that is both practical and easy to use.</p>
+    <p>Through my academic projects and hands-on practice, I continue to grow my skills in programming, web development, and system design.</p>
+</section>
+
+<section class="skills" id="skills">
+    <h2 class="section-title"><span>Skills</span></h2>
+    <div class="section-line"></div>
+
+    <div class="skills-container">
+        <div class="skill-group">
+            <h4>Front-End</h4>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+            </ul>
+        </div>
+
+        <div class="skill-group">
+            <h4>Programming</h4>
+            <ul>
+                <li>Java</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <h2 class="section-title"><span>Projects</span></h2>
+    <div class="section-line"></div>
+
+    <div class="projects-container">
+
+        <div class="project">
+            <div class="project-thumb">Portfolio Website</div>
+            <div class="project-body">
+                <h3>Portfolio Website</h3>
+                <p>A responsive personal portfolio website built using HTML and CSS.</p>
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-thumb">Library Management System</div>
+            <div class="project-body">
+                <h3>Library Management System</h3>
+                <p>A Java-based application that helps manage library operations — organizing books, issuing and returning them, and maintaining borrower records.</p>
+                <div class="tags">
+                    <span class="tag">Java</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="project-thumb">Tatto Ink Shop Website</div>
+            <div class="project-body">
+                <h3>Tattoo Ink Shop Website</h3>
+                <p>A responsive e-commerce website for tattoo supplies and accessories, letting customers browse products and check out securely.</p>
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title"><span>Contact Me</span></h2>
+    <div class="section-line"></div>
+
+    <div class="contact-buttons">
+        <a class="contact-btn" href="mailto:ashleykimcadalzo04@gmail.com"><span class="dot"></span>Email: ashleykimcadalzo04@gmail.com</a>
+        <a class="contact-btn" href="tel:09536829033"><span class="dot"></span>Contact number: 0953 682 9033</a>
+        <a class="contact-btn" href="Facebook:Ashley kim Cadalzo"><span class="dot"></span>Facebook: Ashley Kim Cadalzo</a>
+        <a class="contact-btn" href="Address:Mabunao, Panabo City, Davao del Norte"><span class="dot"></span>Address: Mabunao, Panabo City, Davao del Norte</a>
+    </div>
+</section>
+
+<footer>
+    &copy; 2026 <span>Ashley Kim Cadalzo</span> | BSIT Student at the Institute of Computing | Davao del Norte State College
+</footer>
+
+</body>
+</html>
